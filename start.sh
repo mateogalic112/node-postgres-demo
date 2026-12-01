@@ -9,6 +9,24 @@ if [ -f .env.local ]; then
   export $(grep -v '^#' .env.local | xargs)
 fi
 
+# Ensure the Docker daemon is running (start Docker Desktop if needed)
+if ! docker info >/dev/null 2>&1; then
+  echo "Docker is not running. Starting Docker Desktop..."
+  open -a Docker
+
+  echo "Waiting for Docker to be ready..."
+  DOCKER_WAIT=0
+  until docker info >/dev/null 2>&1; do
+    if [ $DOCKER_WAIT -ge 120 ]; then
+      echo "Error: Docker did not start within 120 seconds."
+      exit 1
+    fi
+    sleep 2
+    DOCKER_WAIT=$((DOCKER_WAIT + 2))
+  done
+  echo "Docker is ready."
+fi
+
 # Get the current directory name to use as container name
 CONTAINER_NAME=$(basename "$(pwd)")
 
