@@ -1,5 +1,5 @@
 export interface UploadPayload {
-  file: { buffer: Buffer; mimetype: string; originalname: string } | undefined;
+  file: { buffer: Buffer; mimetype: string; originalname: string };
   key: string;
 }
 

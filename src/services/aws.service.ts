@@ -17,9 +17,6 @@ export class AWSService implements FilesService {
   }
 
   public async uploadFile({ file, key }: UploadPayload) {
-    if (!file) {
-      return null;
-    }
     try {
       const uploadResult = await this.s3Client.send(
         new PutObjectCommand({
